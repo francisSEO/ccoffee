@@ -2783,6 +2783,16 @@ figcaption {
 .footer__img {
   object-fit: cover;
   width: 50%;
+  max-width: 200px;
+  animation: rotate 10s linear infinite;
+}
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .footer__legal {
