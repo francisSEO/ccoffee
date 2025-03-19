@@ -2757,7 +2757,6 @@ section {
 .brand__asset {
   object-fit: contain;
   height: 4rem;
-  animation: rotate 10s linear infinite;
 }
 
 .burger__icon {
