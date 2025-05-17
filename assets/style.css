@@ -2958,6 +2958,7 @@ section {
   display: inline-flex;
   z-index: 2;
   width: fit-content;
+  border: 1px solid var(--color--c6);
 }
 
 .card-a {
