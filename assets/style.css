@@ -2064,7 +2064,7 @@ textarea.w-input, textarea.w-select {
   --s5-white\<deleted\|variable-8f10cdec\>: #f4f4f4;
   --primary-color-01--p1-10\<deleted\|variable-119de0b6\>: #1c1c1c;
   --color--c2: #d0d0d0;
-  --color--c3: #102c54;
+  --color--c3: #0b4fa3;
   --color--c4: #f4f4f4;
   --color--c5: #49668d;
   --color--c6: #cda434;
@@ -2817,7 +2817,7 @@ section {
   object-fit: cover;
   width: 50%;
   max-width: 200px;
-  animation: rotate 10s linear infinite;
+
 }
 @keyframes rotate {
   from {
