@@ -317,7 +317,7 @@ html.w-mod-touch * {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 1.5rem;
+  padding: 0 1rem;
   max-width: 90rem;
   margin: 0 auto;
   height: 6rem;
@@ -4011,7 +4011,7 @@ footer .text-regular {
 
   .heading-huge {
     letter-spacing: 0;
-    font-size: 3rem;
+    font-size: 3.5rem;
   }
 
   .heading-xlarge {
