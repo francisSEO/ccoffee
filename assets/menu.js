@@ -1,28 +1,54 @@
 document.addEventListener("DOMContentLoaded", function () {
-  // 🔹 Navegación
   const navButton = document.querySelector(".nav__button");
-  const closeButton = document.querySelector(".close-nav");
   const nav = document.querySelector(".nav");
   const navContent = document.querySelector(".nav__content");
+  const closeButton = document.querySelector(".close-nav");
 
-  if (navButton && closeButton && nav && navContent) {
-      navButton.addEventListener("click", function (event) {
-          event.preventDefault();
-          nav.style.display = "block";
-          setTimeout(() => {
-              navContent.style.display = "block";
-              navContent.style.opacity = "1";
-          }, 10);
-      });
+  if (navButton && nav && navContent && closeButton) {
+    // Configuración inicial
+    nav.style.display = "none";
+    
+    // Función para abrir el menú
+    const openMenu = () => {
+      nav.style.display = "flex"; // Cambiado a flex
+      nav.style.opacity = "1";
+      document.body.style.overflow = "hidden"; // Prevenir scroll
+    };
 
-      closeButton.addEventListener("click", function (event) {
-          event.preventDefault();
-          navContent.style.opacity = "0";
-          setTimeout(() => {
-              navContent.style.display = "none";
-              nav.style.display = "none";
-          }, 300);
-      });
+    // Función para cerrar el menú
+    const closeMenu = () => {
+      nav.style.opacity = "0";
+      setTimeout(() => {
+        nav.style.display = "none";
+        document.body.style.overflow = ""; // Restaurar scroll
+      }, 300);
+    };
+
+    // Event listeners
+    navButton.addEventListener("click", function(e) {
+      e.preventDefault();
+      openMenu();
+    });
+
+    closeButton.addEventListener("click", function(e) {
+      e.preventDefault();
+      closeMenu();
+    });
+
+    // Cerrar menú al hacer click fuera del contenido
+    nav.addEventListener("click", function(e) {
+      if (e.target === nav) {
+        closeMenu();
+      }
+    });
+
+    // Cerrar menú con la tecla ESC
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape" && nav.style.display === "flex") {
+        closeMenu();
+      }
+    });
   }
+});
 
 
