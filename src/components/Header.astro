@@ -1,0 +1,134 @@
+---
+import { siteData } from "../data/site";
+---
+
+<header class="header">
+    <div class="container">
+        <div class="fixed-header">
+            <a
+                href="./"
+                aria-current="page"
+                class="brand w-inline-block w--current"
+            >
+                <img
+                    src={siteData.general.logoWhite}
+                    loading="lazy"
+                    style="height:5rem;width: 5rem; filter: drop-shadow(0px 0px 1px #003DA5) drop-shadow(0px 0px 1px #003DA5);"
+                    alt="C Coffee"
+                    class="brand__asset"
+                />
+            </a>
+
+            <div class="open-nav">
+                <a href="#" class="nav__button w-inline-block">
+                    <img
+                        src="/assets/icons/burger.svg"
+                        loading="lazy"
+                        alt="menu"
+                        class="burger__icon"
+                    />
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+<div class="nav">
+    <div class="nav__content">
+        <div class="nav__head">
+            <div class="text-regular c2">Menú</div>
+            <a href="#" class="close-nav w-inline-block">
+                <img
+                    src="/assets/icons/close.svg"
+                    loading="lazy"
+                    alt="close"
+                    class="icon-small"
+                />
+            </a>
+        </div>
+        <div class="nav__main">
+            {
+                siteData.nav.map((link) => (
+                    <a
+                        href={link.href}
+                        target={
+                            link.target as
+                                | "_blank"
+                                | "_self"
+                                | "_parent"
+                                | "_top"
+                                | undefined
+                        }
+                        class="nav__link w-inline-block"
+                    >
+                        <div class="text-xlarge c2">{link.label}</div>
+                    </a>
+                ))
+            }
+        </div>
+        <div class="nav__social">
+            <a
+                href={siteData.general.instagram}
+                target="_blank"
+                class="nav__social-link w-inline-block"
+            >
+                <img
+                    src="/assets/icons/instagram.svg"
+                    loading="lazy"
+                    alt="Instagram"
+                    class="social-icon"
+                />
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Menu Logic
+    const navButton = document.querySelector(".nav__button");
+    const nav = document.querySelector(".nav") as HTMLElement;
+    const navContent = document.querySelector(".nav__content");
+    const closeButton = document.querySelector(".close-nav");
+
+    if (navButton && nav && navContent && closeButton) {
+        // Config INITIAL
+        nav.style.display = "none";
+
+        const openMenu = () => {
+            nav.style.display = "flex";
+            // Force reflow
+            void nav.offsetWidth;
+            nav.style.opacity = "1";
+            document.body.style.overflow = "hidden";
+        };
+
+        const closeMenu = () => {
+            nav.style.opacity = "0";
+            setTimeout(() => {
+                nav.style.display = "none";
+                document.body.style.overflow = "";
+            }, 300);
+        };
+
+        navButton.addEventListener("click", (e) => {
+            e.preventDefault();
+            openMenu();
+        });
+
+        closeButton.addEventListener("click", (e) => {
+            e.preventDefault();
+            closeMenu();
+        });
+
+        nav.addEventListener("click", (e) => {
+            if (e.target === nav) {
+                closeMenu();
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && nav.style.display === "flex") {
+                closeMenu();
+            }
+        });
+    }
+</script>

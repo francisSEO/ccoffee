@@ -1,0 +1,30 @@
+---
+import { siteData } from "../data/site";
+---
+
+<section class="scroll-reveal">
+    <div class="container">
+        <div id="donde" class="spacer-small"></div>
+        <div class="text-big" style="font-size:larger;padding-bottom: 10px;">
+            Estamos en <strong
+                >{siteData.general.address.line1}, {
+                    siteData.general.address.line2
+                }</strong>
+        </div>
+        <iframe
+            src={siteData.general.address.mapEmbed}
+            width="100%"
+            height="450"
+            style="border-radius:16px;border: 0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a
+            href={siteData.general.address.mapLink}
+            target="_blank"
+            class="button w-inline-block"
+        >
+            <div class="text-large">¿Cómo llegar?</div>
+        </a>
+    </div>
+</section>

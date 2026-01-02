@@ -1,0 +1,32 @@
+---
+import { siteData } from "../data/site";
+---
+
+<div class="spacer-large"></div>
+<section
+    style="background-color: #CECECE;padding: 5rem 0px;"
+    class="scroll-reveal"
+>
+    <div class="container">
+        <div class="huge-card__flex">
+            <h2 class="heading-large c1" style="white-space: pre-line;">
+                {siteData.features.title}
+            </h2>
+        </div>
+        <div class="spacer-large"></div>
+        <div class="overview__stats-cards">
+            {
+                siteData.features.cards.map((card) => (
+                    <div class="card-a">
+                        <div class="card-a__bottom">
+                            <h3 class="heading-small c3">{card.title}</h3>
+                            <div class="text-regular c2-80">
+                                {card.description}
+                            </div>
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>

@@ -1,0 +1,157 @@
+---
+import { siteData } from "../data/site";
+
+// Helper to get embed URL
+const getEmbedUrl = (url: string) => {
+    try {
+        const u = new URL(url);
+        // Clean path
+        let path = u.pathname;
+        if (!path.endsWith("/")) path += "/";
+        if (!path.endsWith("/embed/")) path += "embed/";
+
+        return u.origin + path;
+    } catch (e) {
+        return url;
+    }
+};
+---
+
+<section class="logos-slider scroll-reveal">
+    <div class="logos-slide-track">
+        {
+            siteData.gallery.map((item: any) => {
+                const isReel = item.src.includes("/reel/");
+                return item.type === "instagram" ? (
+                    <div
+                        class={`gallery-item instagram-card ${isReel ? "is-reel" : "is-post"}`}
+                    >
+                        <iframe
+                            src={getEmbedUrl(item.src)}
+                            class="instagram-iframe"
+                            allowtransparency="true"
+                            allowfullscreen="true"
+                            frameborder="0"
+                            scrolling="no"
+                        />
+                    </div>
+                ) : (
+                    <img
+                        src={item.src}
+                        loading="lazy"
+                        alt="Gallery Image"
+                        class="gallery-item gallery-img"
+                    />
+                );
+            })
+        }
+        {/* Duplicate for infinite loop */}
+        {
+            siteData.gallery.map((item: any) => {
+                const isReel = item.src.includes("/reel/");
+                return item.type === "instagram" ? (
+                    <div
+                        class={`gallery-item instagram-card ${isReel ? "is-reel" : "is-post"}`}
+                    >
+                        <iframe
+                            src={getEmbedUrl(item.src)}
+                            class="instagram-iframe"
+                            allowtransparency="true"
+                            allowfullscreen="true"
+                            frameborder="0"
+                            scrolling="no"
+                        />
+                    </div>
+                ) : (
+                    <img
+                        src={item.src}
+                        loading="lazy"
+                        alt="Gallery Image"
+                        class="gallery-item gallery-img"
+                    />
+                );
+            })
+        }
+    </div>
+</section>
+
+<style>
+    .logos-slider {
+        overflow: hidden;
+        width: 100%;
+        padding: 4rem 0;
+        position: relative;
+        z-index: 5;
+    }
+
+    .logos-slide-track {
+        display: flex;
+        width: max-content;
+        gap: 2rem;
+        align-items: center;
+        animation: 50s slide infinite linear; /* Slower for better viewability */
+    }
+
+    .gallery-item {
+        flex-shrink: 0;
+        margin: 0;
+    }
+
+    .gallery-img {
+        height: 500px;
+        width: auto;
+        border-radius: 12px;
+        object-fit: cover;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .instagram-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        border: 1px solid #eee;
+        height: 450px; /* Fixed height for consistency */
+    }
+
+    .instagram-card.is-reel {
+        width: 254px; /* ~9:16 ratio for 450px height */
+    }
+
+    .instagram-card.is-post {
+        width: 450px; /* Square ratio */
+    }
+
+    .instagram-iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        overflow: hidden;
+    }
+
+    @keyframes slide {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+
+    .logos-slide-track:hover {
+        animation-play-state: paused;
+    }
+
+    @media (max-width: 768px) {
+        .gallery-img,
+        .instagram-card {
+            height: 350px;
+        }
+        .instagram-card.is-reel {
+            width: 197px;
+        }
+        .instagram-card.is-post {
+            width: 350px;
+        }
+    }
+</style>

@@ -1,0 +1,32 @@
+---
+import '../styles/global.css';
+import { siteData } from '../data/site';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const { title = siteData.general.title, description = siteData.general.description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/x-icon" href="/assets/logo/isotipo.png" />
+        <link rel="apple-touch-icon" href="/assets/logo/isotipo.png">
+		<meta name="generator" content={Astro.generator} />
+        <meta name="theme-color" content="#102c54" />
+        <link rel="canonical" href="https://c-coffee.es" />
+        <meta name="robots" content="index">
+        <meta property="og:image" content="https://c-coffee.es/assets/images/main.jpeg" />
+		<title>{title}</title>
+	</head>
+	<body>
+		<slot />
+        <!-- Helper scripts if needed, but per component is better -->
+	</body>
+</html>

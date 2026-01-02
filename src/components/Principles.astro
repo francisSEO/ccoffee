@@ -1,0 +1,29 @@
+---
+import { siteData } from "../data/site";
+---
+
+<div class="b192-space-tower"></div>
+<section class="overview scroll-reveal">
+    <div class="container">
+        <div class="overview__content">
+            <div class="overview__card">
+                <h2 class="heading-huge">Nuestros principios</h2>
+                <div class="overview__inner-cards">
+                    {
+                        siteData.principles.map((item) => (
+                            <div class="card-b">
+                                <div class="card-b__top">
+                                    <p class="text-regular c6">
+                                        <strong>{item.number}</strong>
+                                    </p>
+                                    <h3 class="heading-small">{item.title}</h3>
+                                </div>
+                            </div>
+                        ))
+                    }
+                </div>
+            </div>
+            <div class="b192-space-tower"></div>
+        </div>
+    </div>
+</section>

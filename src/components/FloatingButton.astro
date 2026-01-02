@@ -1,0 +1,25 @@
+---
+import { siteData } from "../data/site";
+---
+
+<a
+    href={siteData.general.menuLink}
+    target="_blank"
+    id="scrollButton"
+    class="scroll-btn">Ver la carta</a
+>
+
+<script>
+    const scrollButton = document.getElementById("scrollButton");
+    if (scrollButton) {
+        window.addEventListener("scroll", function () {
+            if (window.scrollY > 100) {
+                scrollButton.style.opacity = "1";
+                scrollButton.style.visibility = "visible";
+            } else {
+                scrollButton.style.opacity = "0";
+                scrollButton.style.visibility = "hidden";
+            }
+        });
+    }
+</script>

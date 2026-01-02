@@ -1,0 +1,31 @@
+---
+import { siteData } from "../data/site";
+---
+
+<div class="spacer-large"></div>
+<section class="statement scroll-reveal">
+    <div class="container">
+        <div class="max-width-regular">
+            <div id="quienes" class="text-wrapper for-statement-home">
+                <p class="text-huge">
+                    {
+                        siteData.statement.text.map((item, i) => (
+                            <>
+                                {typeof item === "string" ? (
+                                    item
+                                ) : (
+                                    <span style="color: var(--color--c3);">
+                                        {item.text}
+                                    </span>
+                                )}
+                                {i < siteData.statement.text.length - 1 && (
+                                    <br />
+                                )}
+                            </>
+                        ))
+                    }
+                </p>
+            </div>
+        </div>
+    </div>
+</section>

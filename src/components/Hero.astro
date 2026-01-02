@@ -1,0 +1,93 @@
+---
+import { siteData } from "../data/site";
+---
+
+<section class="hero scroll-reveal">
+    <div class="container">
+        <div class="hero__content">
+            <div style="z-index: 2; text-align: right;"></div>
+
+            <div class="ghost-item"></div>
+            <h1 class="heading-huge c2">
+                {siteData.hero.titlePrefix}<br /><span
+                    id="typed-text"
+                    data-words={JSON.stringify(siteData.hero.typedWords)}
+                ></span>
+            </h1>
+            <div class="huge-card__flex">
+                {
+                    siteData.hero.buttons.map((btn) => (
+                        <a
+                            href={btn.href}
+                            target="_blank"
+                            class={
+                                btn.style === "primary"
+                                    ? "button w-inline-block"
+                                    : "button-language"
+                            }
+                        >
+                            {btn.style === "primary" ? (
+                                <div class="text-large">{btn.label}</div>
+                            ) : (
+                                <p class="text-large">{btn.label}</p>
+                            )}
+                        </a>
+                    ))
+                }
+            </div>
+        </div>
+    </div>
+</section>
+<img
+    src="/assets/images/banner.png"
+    loading="lazy"
+    alt=""
+    style="width: 100%;height: auto;object-fit: cover;object-position: center;"
+/>
+
+<script>
+    const typedTextSpan = document.getElementById("typed-text");
+    if (typedTextSpan) {
+        const words = JSON.parse(
+            typedTextSpan.getAttribute("data-words") || "[]",
+        );
+
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentWord = words[wordIndex];
+            if (!currentWord) return;
+
+            if (isDeleting) {
+                charIndex--;
+                typedTextSpan!.textContent = currentWord.substring(
+                    0,
+                    charIndex,
+                );
+            } else {
+                typedTextSpan!.textContent = currentWord.substring(
+                    0,
+                    charIndex + 1,
+                );
+                charIndex++;
+            }
+
+            let typeSpeed = 200;
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+
+        type();
+    }
+</script>

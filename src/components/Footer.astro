@@ -1,0 +1,90 @@
+---
+import { siteData } from "../data/site";
+---
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer__content">
+            <div class="footer__main">
+                <div class="footer__nav">
+                    <a
+                        href={siteData.general.menuLink}
+                        target="_blank"
+                        class="footer__nav-link w-inline-block"
+                    >
+                        <div class="text-xlarge">Menú</div>
+                    </a>
+                    <a
+                        href={`mailto:${siteData.general.email}`}
+                        class="footer__nav-link w-inline-block"
+                    >
+                        <div class="text-xlarge">Contacto</div>
+                    </a>
+                    <a
+                        href={`mailto:${siteData.general.email}`}
+                        class="footer__nav-link w-inline-block"
+                    >
+                        <div class="text-xlarge">Trabaja con nosotros →</div>
+                    </a>
+                </div>
+
+                <div class="footer__contact">
+                    <div class="footer__contact-item">
+                        <div class="text-regular">
+                            C Coffee, Cafetería de autor
+                        </div>
+                        <div class="text-regular">
+                            {siteData.general.address.line1}
+                        </div>
+                        <div class="text-regular">
+                            {siteData.general.address.line2}
+                        </div>
+                    </div>
+                    <div class="footer__contact-item"></div>
+                    <div class="footer__contact-item">
+                        <a
+                            href={`mailto:${siteData.general.email}`}
+                            class="footer__link w-inline-block"
+                        >
+                            <div class="text-regular">
+                                {siteData.general.email}
+                            </div>
+                        </a>
+                    </div>
+                    <div class="footer__contact-item align-right">
+                        <a
+                            href={siteData.general.instagram}
+                            target="_blank"
+                            class="footer__link w-inline-block"
+                        >
+                            <div class="text-regular">Instagram</div>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer__legal">
+                    <div></div>
+                </div>
+            </div>
+            <div
+                class="footer__logo"
+                style="width: auto;display: flex;justify-content: center;align-items: center;"
+            >
+                <img
+                    src={siteData.general.logoColor}
+                    loading="lazy"
+                    alt="logo"
+                    class="footer__img"
+                />
+            </div>
+        </div>
+    </div>
+    <div class="internal-bottom">
+        <div class="internal-bottom-info">
+            Made by <a
+                href="https://fvalverde.com/"
+                target="_blank"
+                class="internal-info-link">Francis Valverde</a
+            >
+        </div>
+    </div>
+</footer>
