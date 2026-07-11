@@ -1,7 +1,7 @@
 
 const MENUS = {
     spanish: "/assets/carta/carta-ccoffee-septiembre-2025.pdf",
-    english: "/assets/carta/carta-ccoffee-septiembre-2025-ENG.pdf"
+    english: "/assets/carta/carta-ccoffee-julio-2026-EN.pdf"
 };
 
 export const siteData = {
