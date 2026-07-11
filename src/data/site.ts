@@ -49,10 +49,6 @@ export const siteData = {
             { text: "Tu momento con C.", highlight: true }
         ]
     },
-    about: {
-        image: "/assets/images/cafe-tarta.jpeg",
-        text: "El carbono es la base de la vida. Es el elemento que une al universo con la tierra y a las estrellas con nosotros. Homenaje a lo esencial, lo puro y lo imprescindible. Precisión del alquimista. Conexión entre ciencia y naturaleza, tradición e innovación. El sabor, como el carbono, es el núcleo de todo."
-    },
     principles: [
         { number: "1.", title: "Esencia y Origen" },
         { number: "2.", title: "Sostenibilidad" },
@@ -68,20 +64,18 @@ export const siteData = {
             { title: "Tu pausa perfecta", description: "Un rincón acogedor para disfrutar sin prisas." }
         ]
     },
+    // Composición tipo mosaico decorativa (solo relleno visual, sin ampliar).
+    // Todas las fotos son verticales; el campo "span" opcional destaca algunas:
+    //   'big'  -> ocupa 2 columnas y 2 filas (destacada grande)
+    //   'tall' -> ocupa 2 filas (más alargada)
+    //   (sin span) -> celda vertical normal
     gallery: [
-        // Puedes usar type: 'image' o 'instagram'.
-        // Para instagram, usa la url del post o la url del embed (iframe).
-        // Link del post: https://www.instagram.com/p/CodigodelPost/
-        // Link del Iframe: https://www.instagram.com/p/CodigodelPost/embed
-        { type: 'instagram', src: "https://www.instagram.com/reel/DS6_CEKjK8w/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==" },
-        { type: 'instagram', src: "https://www.instagram.com/reel/DS2FgPIDNH_/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==" },
-        { type: 'instagram', src: "https://www.instagram.com/reel/DSpcBN4iHki/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==" },
-        { type: 'instagram', src: "https://www.instagram.com/reel/DSXiW9oDIO5/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==" },
-        { type: 'instagram', src: "https://www.instagram.com/reel/DSaJbr0jErZ/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==" },
-        { type: 'instagram', src: "https://www.instagram.com/p/DSF1NxODGtq/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==" },
-        { type: 'instagram', src: "https://www.instagram.com/p/DR0JO2PDAk1/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==" },
-        { type: 'instagram', src: "https://www.instagram.com/reel/DRKQyGpDEkn/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==" },
-        { type: 'instagram', src: "https://www.instagram.com/p/DRIKHZADBGF/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==" },
-        { type: 'instagram', src: "https://www.instagram.com/reel/DPeKWsHDCqK/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==" }
+        { src: "/assets/images/galeria/clientes-barra-ventana.jpg", span: "big", alt: "Dos clientas charlando en la barra junto al ventanal de C Coffee, bañadas por la luz del atardecer" },
+        { src: "/assets/images/galeria/matcha-latte-helado.jpg", alt: "Matcha latte helado servido en un vaso alto con pajita metálica" },
+        { src: "/assets/images/galeria/vasos-papel-logo.jpg", alt: "Torres de vasos de papel para llevar con el logotipo azul de C Coffee" },
+        { src: "/assets/images/galeria/molinillo-cafe-molido.jpg", span: "tall", alt: "Molinillo dosificando café recién molido en el portafiltros de la máquina de espresso" },
+        { src: "/assets/images/galeria/sandwich-mixto-queso.jpg", span: "tall", alt: "Sándwich mixto tostado de jamón con queso fundido y pan crujiente" },
+        { src: "/assets/images/galeria/sandwich-carrot-cake.jpg", alt: "Sándwich mixto y una porción de carrot cake con nueces sobre una mesa de madera al sol" },
+        { src: "/assets/images/galeria/escaparate-logo-clientes.jpg", alt: "Dos clientes conversando tras el escaparate de C Coffee con el logotipo y los valores de la marca" }
     ]
 };

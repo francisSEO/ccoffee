@@ -2,7 +2,7 @@
 import { siteData } from "../data/site";
 ---
 
-<section class="hero scroll-reveal">
+<section class="hero scroll-reveal hero-section">
     <div class="container">
         <div class="hero__content">
             <div style="z-index: 2; text-align: right;"></div>
@@ -44,6 +44,16 @@ import { siteData } from "../data/site";
     alt=""
     style="width: 100%;height: auto;object-fit: cover;object-position: center;"
 />
+
+<style>
+    /* En móvil el header/logo es fijo y de ~6rem; damos aire arriba
+       para que el título no se pise con el logotipo. */
+    @media (max-width: 640px) {
+        .hero-section {
+            padding-top: 6rem;
+        }
+    }
+</style>
 
 <script>
     const typedTextSpan = document.getElementById("typed-text");

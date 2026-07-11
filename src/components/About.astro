@@ -7,17 +7,97 @@ import { siteData } from "../data/site";
     <div class="container">
         <div class="max-width-regular">
             <div class="project__info-content">
-                <img
-                    src={siteData.about.image}
-                    loading="lazy"
-                    alt=""
-                    class="project-image"
-                />
-                <div class="spacer-large"></div>
-                <div class="project__info-text">
-                    <p class="text-large">{siteData.about.text}</p>
+                <div class="insta-mosaic">
+                    {
+                        siteData.gallery.map((item: any) => (
+                            <figure
+                                class={`mosaic-item ${item.span ? `is-${item.span}` : ""}`}
+                            >
+                                <img
+                                    src={item.src}
+                                    loading="lazy"
+                                    alt={item.alt || "C Coffee"}
+                                />
+                            </figure>
+                        ))
+                    }
                 </div>
             </div>
         </div>
     </div>
 </section>
+
+<style>
+    /*
+     * Mosaico para fotos VERTICALES.
+     * Truco: filas muy finas (grid-auto-rows) y cada celda ocupa
+     * varias filas. Así los distintos tamaños encajan sin huecos.
+     * - celda base:  1 col × 10 filas  -> retrato ~4:5
+     * - .is-tall:    1 col × 13 filas  -> retrato más alargado
+     * - .is-big:     2 col × 13 filas  -> destacada grande
+     */
+    .insta-mosaic {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: 2.4rem;
+        grid-auto-flow: row dense;
+        gap: 0.75rem;
+        width: 100%;
+    }
+
+    .mosaic-item {
+        margin: 0;
+        overflow: hidden;
+        border-radius: 1rem;
+        background: #f0f0f0;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+        grid-row: span 10;
+    }
+
+    .mosaic-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.6s ease;
+    }
+
+    /* Zoom sutil al pasar por encima — decorativo, sin ampliar de verdad */
+    .mosaic-item:hover img {
+        transform: scale(1.04);
+    }
+
+    /* Alargada: misma anchura, algo más de alto */
+    .mosaic-item.is-tall {
+        grid-row: span 13;
+    }
+
+    /* Destacada grande: 2 columnas y más alto */
+    .mosaic-item.is-big {
+        grid-column: span 2;
+        grid-row: span 13;
+    }
+
+    /* Tablet: 3 columnas */
+    @media (max-width: 1024px) {
+        .insta-mosaic {
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 2.6rem;
+        }
+    }
+
+    /* Móvil: 2 columnas */
+    @media (max-width: 640px) {
+        .insta-mosaic {
+            grid-template-columns: repeat(2, 1fr);
+            grid-auto-rows: 2.2rem;
+            gap: 0.5rem;
+        }
+
+        /* La destacada ocupa el ancho completo (2 columnas) */
+        .mosaic-item.is-big {
+            grid-column: span 2;
+            grid-row: span 12;
+        }
+    }
+</style>
