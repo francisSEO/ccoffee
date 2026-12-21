@@ -25,7 +25,8 @@ const { menuLink, menuLinkEng, logoWhite } = siteData.general;
         <h1>C-COFFEE</h1>
         <p>CÓRDOBA</p>
         <a class="menu" href={menuLink}><span data-en="View menu">Ver carta</span><span aria-hidden="true">↗</span></a>
-        <h2 data-en="Download the app">Descargar la app</h2>
+        <h2 data-en="10 stamps, 1 free coffee">10 sellos, 1 café gratis</h2>
+        <p class="reward" data-en="Download the app and collect a stamp with every coffee.">Descarga la app y suma un sello con cada café.</p>
         <div class="stores">
           <a href="https://apps.apple.com/es/app/c-coffee/id6763918167">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 1c0 3-2.1 5.2-5 5.3C12 3.6 14.3 1.2 17 1ZM20.9 8.3c-3.5 2-3.1 7 .8 8.5-1.1 3-3.1 6.2-5.3 6.2-1.5 0-2.4-1-4.1-1-1.8 0-2.8 1-4.2 1C5 23 2 16.8 2 12.6 2 8.9 4.5 6 8 6c1.6 0 3.1 1 4.3 1 1 0 2.9-1 4.5-1 1.7 0 3.2.7 4.1 2.3Z"/></svg>
@@ -75,7 +76,8 @@ const { menuLink, menuLinkEng, logoWhite } = siteData.general;
   p { margin: 7px 0 28px; font-size: 14px; letter-spacing: .28em }
   a { color: inherit; text-decoration: none; display: flex; align-items: center; justify-content: center; border-radius: 40px; min-height: 56px; gap: 8px }
   .menu { background: #fffaf0; color: #003da5; font-size: 24px; font-weight: 700; justify-content: space-between; padding: 0 25px; min-height: 66px }
-  h2 { font-size: 18px; margin: 30px 0 14px; font-weight: 300 }
+  h2 { font-size: clamp(18px, 5.2vw, 23px); margin: 26px 0 8px }
+  .reward { max-width: 29ch; margin: 0 auto 18px; font-size: 17px; line-height: 1.3; letter-spacing: normal; text-wrap: balance }
   .stores { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px }
   .stores a { border: 1px solid; font-size: clamp(14px,4.2vw,18px) }
   svg { width: 21px; fill: currentColor }
@@ -84,7 +86,7 @@ const { menuLink, menuLinkEng, logoWhite } = siteData.general;
   :focus-visible { outline: 3px solid #ffca64; outline-offset: 3px }
   @media(min-width: 800px) {
     main { grid-template-columns: 1fr 1fr; grid-template-rows: auto }
-    header { position: static }
+    header { position: static } select { z-index: 2 }
     header img { width: 50%; height: 100%; inset: 0; position: fixed }
     section { padding: 70px 32px }
     .brand { position: static; margin-top: 0 }
