@@ -21,10 +21,8 @@ const { menuLink, menuLinkEng, logoWhite } = siteData.general;
     </header>
     <section>
       <div>
-        <img class="brand" src={logoWhite} alt="C-Coffee" />
-        <h1>C-COFFEE</h1>
-        <p>CÓRDOBA</p>
-        <a class="menu" href={menuLink}><span data-en="View menu">Ver carta</span><span aria-hidden="true">↗</span></a>
+        <h1 class="brand"><img src={logoWhite} alt="C-Coffee" /></h1>
+        <a class="menu" href={menuLink}><span data-en="View menu">Ver carta</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <h2 data-en="10 stamps, 1 free coffee">10 sellos, 1 café gratis</h2>
         <p class="reward" data-en="Download the app and collect a stamp with every coffee.">Descarga la app y suma un sello con cada café.</p>
         <div class="stores">
@@ -65,17 +63,18 @@ const { menuLink, menuLinkEng, logoWhite } = siteData.general;
   @font-face { font-family: Supply; src: url('/assets/fonts/Supply-Bold.otf'); font-weight: 700; font-display: swap }
   * { box-sizing: border-box }
   body { margin: 0; background: #003da5; color: #fffaf0; font: 300 18px Supply,sans-serif }
-  main { min-height: 100svh; display: grid; grid-template-rows: clamp(145px,29svh,340px) 1fr }
+  main { min-height: 100svh; display: grid; grid-template-rows: clamp(145px,36svh,340px) 1fr }
   header { position: relative }
   header img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 50% 43% }
-  select { position: absolute; right: 18px; top: 18px; color: #003da5; background: #fffaf0; font: inherit; font-size: 16px; border: 0; padding: 9px 12px; border-radius: 30px; cursor: pointer }
-  section { display: grid; place-items: center; position: relative; padding: 60px 20px 20px; text-align: center }
+  select { position: absolute; right: 18px; top: 18px; color: #003da5; background: #fffaf0; font: inherit; font-size: 16px; border: 0; appearance: none; padding: 12px 40px 12px 16px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23003da5' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-size: 16px; background-position: right 15px center; border-radius: 30px; cursor: pointer }
+  section { display: grid; place-items: center; position: relative; padding: 80px 20px 20px; text-align: center }
   section > div { width: min(100%,400px) }
-  .brand { position: absolute; top: 0; left: calc(50% - 41px); display: block; width: 82px; height: 82px; margin: -41px auto 16px; background: #003da5; border-radius: 50%; padding: 6px }
-  h1 { font-size: clamp(40px,7svh,64px); line-height: 1; margin: 0; letter-spacing: -.04em }
-  p { margin: 7px 0 28px; font-size: 14px; letter-spacing: .28em }
+  .brand { position: absolute; top: -54px; left: calc(50% - 54px); width: 108px; height: 108px; margin: 0 auto 30px; background: #003da5; border-radius: 50%; display: grid; place-items: center }
+  .brand img { display: block; width: 64px; height: 64px }
   a { color: inherit; text-decoration: none; display: flex; align-items: center; justify-content: center; border-radius: 40px; min-height: 56px; gap: 8px }
-  .menu { background: #fffaf0; color: #003da5; font-size: 24px; font-weight: 700; justify-content: space-between; padding: 0 25px; min-height: 66px }
+  .menu { background: #fffaf0; color: #003da5; font-size: 24px; font-weight: 300; justify-content: space-between; padding: 0 25px; min-height: 66px }
   h2 { font-size: clamp(18px, 5.2vw, 23px); margin: 26px 0 8px }
   .reward { max-width: 29ch; margin: 0 auto 18px; font-size: 17px; line-height: 1.3; letter-spacing: normal; text-wrap: balance }
   .stores { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px }
