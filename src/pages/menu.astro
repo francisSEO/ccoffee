@@ -1,0 +1,92 @@
+---
+import { siteData } from "../data/site";
+const { menuLink, menuLinkEng, logoWhite } = siteData.general;
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C-Coffee · Carta y app</title>
+  <link rel="icon" href="/assets/logo/isotipo.png" />
+</head>
+<body>
+  <main>
+    <header>
+      <img src="/assets/images/galeria/vasos-papel-logo.jpg" alt="" />
+      <select aria-label="Idioma" data-es={menuLink} data-en={menuLinkEng}>
+        <option value="es">Español</option>
+        <option value="en">English</option>
+      </select>
+    </header>
+    <section>
+      <div>
+        <img class="brand" src={logoWhite} alt="C-Coffee" />
+        <h1>C-COFFEE</h1>
+        <p>CÓRDOBA</p>
+        <a class="menu" href={menuLink}><span data-en="View menu">Ver carta</span><span aria-hidden="true">↗</span></a>
+        <h2 data-en="Download the app">Descargar la app</h2>
+        <div class="stores">
+          <a href="https://apps.apple.com/es/app/c-coffee/id6763918167">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 1c0 3-2.1 5.2-5 5.3C12 3.6 14.3 1.2 17 1ZM20.9 8.3c-3.5 2-3.1 7 .8 8.5-1.1 3-3.1 6.2-5.3 6.2-1.5 0-2.4-1-4.1-1-1.8 0-2.8 1-4.2 1C5 23 2 16.8 2 12.6 2 8.9 4.5 6 8 6c1.6 0 3.1 1 4.3 1 1 0 2.9-1 4.5-1 1.7 0 3.2.7 4.1 2.3Z"/></svg>
+            App Store
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=es.loyaltycards.loyalty_cards.ccoffee">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2 13 12 3 22ZM4.5 1l12 6.8-2.7 3.3ZM4.5 23l12-6.8-2.7-3.3ZM14.7 12l2.9-3.5 4.3 2.5q1.5 1 0 2l-4.3 2.5Z"/></svg>
+            Google Play
+          </a>
+        </div>
+        <a class="home" href="/" data-en="Go to homepage">Ir a la web</a>
+      </div>
+    </section>
+  </main>
+  <script>
+    const select = document.querySelector("select")!;
+    const menu = document.querySelector<HTMLAnchorElement>(".menu")!;
+    const labels = Array.from(document.querySelectorAll<HTMLElement>("[data-en]:not(select)"),
+      el => ({ el, es: el.textContent, en: el.dataset.en! }));
+    function update() {
+      const en = select.value === "en";
+      document.documentElement.lang = select.value;
+      document.title = en ? "C-Coffee · Menu & app" : "C-Coffee · Carta y app";
+      select.setAttribute("aria-label", en ? "Language" : "Idioma");
+      menu.href = en ? select.dataset.en! : select.dataset.es!;
+      for (const label of labels) label.el.textContent = en ? label.en : label.es;
+    }
+    select.addEventListener("change", update);
+    window.addEventListener("pageshow", update);
+    update();
+  </script>
+</body>
+</html>
+<style>
+  @font-face { font-family: Supply; src: url('/assets/fonts/Supply-Light.otf'); font-weight: 300; font-display: swap }
+  @font-face { font-family: Supply; src: url('/assets/fonts/Supply-Bold.otf'); font-weight: 700; font-display: swap }
+  * { box-sizing: border-box }
+  body { margin: 0; background: #003da5; color: #fffaf0; font: 300 18px Supply,sans-serif }
+  main { min-height: 100svh; display: grid; grid-template-rows: clamp(145px,29svh,340px) 1fr }
+  header { position: relative }
+  header img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 50% 43% }
+  select { position: absolute; right: 18px; top: 18px; color: #003da5; background: #fffaf0; font: inherit; font-size: 16px; border: 0; padding: 9px 12px; border-radius: 30px; cursor: pointer }
+  section { display: grid; place-items: center; position: relative; padding: 60px 20px 20px; text-align: center }
+  section > div { width: min(100%,400px) }
+  .brand { position: absolute; top: 0; left: calc(50% - 41px); display: block; width: 82px; height: 82px; margin: -41px auto 16px; background: #003da5; border-radius: 50%; padding: 6px }
+  h1 { font-size: clamp(40px,7svh,64px); line-height: 1; margin: 0; letter-spacing: -.04em }
+  p { margin: 7px 0 28px; font-size: 14px; letter-spacing: .28em }
+  a { color: inherit; text-decoration: none; display: flex; align-items: center; justify-content: center; border-radius: 40px; min-height: 56px; gap: 8px }
+  .menu { background: #fffaf0; color: #003da5; font-size: 24px; font-weight: 700; justify-content: space-between; padding: 0 25px; min-height: 66px }
+  h2 { font-size: 18px; margin: 30px 0 14px; font-weight: 300 }
+  .stores { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px }
+  .stores a { border: 1px solid; font-size: clamp(14px,4.2vw,18px) }
+  svg { width: 21px; fill: currentColor }
+  .home { width: fit-content; margin: 16px auto 0; text-decoration: underline; text-underline-offset: 4px; font-size: 15px }
+  .stores a:hover,.menu:hover { background: #e2edff; color: #003da5 }
+  :focus-visible { outline: 3px solid #ffca64; outline-offset: 3px }
+  @media(min-width: 800px) {
+    main { grid-template-columns: 1fr 1fr; grid-template-rows: auto }
+    header { position: static }
+    header img { width: 50%; height: 100%; inset: 0; position: fixed }
+    section { padding: 70px 32px }
+    .brand { position: static; margin-top: 0 }
+  }
+</style>
